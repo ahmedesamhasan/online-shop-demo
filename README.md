@@ -24,3 +24,4 @@ This is a static GitHub Pages friendly version of the original PHP online shop p
 This is a browser-only demo build.
 Data is saved per browser, not on a real server.
 # online-shop-demo
+# online-shop-demo
