@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Static Shop Demo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-semibold" href="index.html">Static Shop Demo</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+            <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+            <li class="nav-item"><a class="nav-link active" href="dashboard.html">Dashboard</a></li>
+          </ul>
+          <div class="d-flex gap-2" id="authArea"></div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <div id="flashBox"></div>
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+        <div>
+          <h1 class="h3 mb-1">Dashboard</h1>
+          <p class="text-muted mb-0">Quick overview for the static demo.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="product-form.html" class="btn btn-dark">Add product</a>
+          <button class="btn btn-outline-danger" id="resetDataButton">Reset demo data</button>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-md-4"><div class="stats-card h-100"><div class="small text-muted mb-2">Products</div><div class="display-6 fw-semibold" id="productCount">0</div></div></div>
+        <div class="col-md-4"><div class="stats-card h-100"><div class="small text-muted mb-2">Categories</div><div class="display-6 fw-semibold" id="categoryCount">0</div></div></div>
+        <div class="col-md-4"><div class="stats-card h-100"><div class="small text-muted mb-2">Catalog value</div><div class="display-6 fw-semibold" id="totalValue">$0.00</div></div></div>
+      </div>
+
+      <div class="shop-card shadow-sm">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 mb-0">Recent products</h2>
+          <a href="products.html" class="btn btn-sm btn-outline-dark">View all</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody id="recentProductsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        requireAuth();
+        renderFlash('flashBox');
+
+        const stats = getDashboardStats();
+        document.getElementById('productCount').textContent = stats.productCount;
+        document.getElementById('categoryCount').textContent = stats.categoryCount;
+        document.getElementById('totalValue').textContent = formatPrice(stats.totalValue);
+
+        const recentProducts = getProducts().slice(0, 5);
+        const table = document.getElementById('recentProductsTable');
+        table.innerHTML = recentProducts.map((product) => `
+          <tr>
+            <td>${product.name}</td>
+            <td>${getCategoryName(product.categoryId)}</td>
+            <td>${formatPrice(product.price)}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('resetDataButton').addEventListener('click', () => {
+          resetDemoData();
+          setFlashMessage('Demo data has been reset.', 'success');
+          window.location.reload();
+        });
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

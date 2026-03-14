@@ -1,0 +1,97 @@
+:root {
+  --page-bg: #f5f7fb;
+  --card-bg: #ffffff;
+  --text-main: #1f2937;
+  --text-soft: #6b7280;
+  --border-soft: #e5e7eb;
+  --accent: #111827;
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--text-main);
+}
+
+.navbar-brand {
+  letter-spacing: 0.2px;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.shop-card,
+.stats-card,
+.panel-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+}
+
+.shop-card,
+.panel-card {
+  padding: 1.25rem;
+}
+
+.stats-card {
+  padding: 1.5rem;
+}
+
+.product-card {
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.product-image {
+  height: 220px;
+  object-fit: cover;
+  background: #eef2f7;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+}
+
+.empty-state {
+  border: 1px dashed #cbd5e1;
+  border-radius: 20px;
+  background: #fff;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-soft);
+}
+
+.table thead th {
+  white-space: nowrap;
+}
+
+.auth-wrapper {
+  min-height: calc(100vh - 72px);
+}
+
+.preview-image {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--border-soft);
+  background: #eef2f7;
+}
+
+.pagination .page-link {
+  color: var(--accent);
+}
+
+.pagination .active .page-link {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.small-muted {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
